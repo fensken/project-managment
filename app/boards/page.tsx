@@ -1,17 +1,39 @@
-"use client"
+"use client";
 
-import type React from "react"
+import type React from "react";
 
-import { useState } from "react"
-import Link from "next/link"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { ArrowDown, ArrowUp, Filter, Layers, MoreHorizontal, Pencil, Plus, Search, Moon, Sun } from "lucide-react"
-import { Input } from "@/components/ui/input"
-import { Badge } from "@/components/ui/badge"
-import { useRouter } from "next/navigation"
+import { useState } from "react";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  ArrowDown,
+  ArrowUp,
+  Filter,
+  Layers,
+  MoreHorizontal,
+  Pencil,
+  Plus,
+  Search,
+  Moon,
+  Sun,
+} from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { useRouter } from "next/navigation";
 import {
   Dialog,
   DialogContent,
@@ -19,42 +41,48 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
-} from "@/components/ui/dialog"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { useToast } from "@/hooks/use-toast"
-import { useTheme } from "next-themes"
+} from "@/components/ui/dialog";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { useToast } from "@/hooks/use-toast";
+import { useTheme } from "next-themes";
 
 // Define issue types
-type Priority = "highest" | "high" | "medium" | "low" | "lowest"
-type Status = "todo" | "inprogress" | "review" | "done" | string
+type Priority = "highest" | "high" | "medium" | "low" | "lowest";
+type Status = "todo" | "inprogress" | "review" | "done" | string;
 
 interface Issue {
-  id: string
-  title: string
-  description: string
-  priority: Priority
-  status: Status
+  id: string;
+  title: string;
+  description: string;
+  priority: Priority;
+  status: Status;
   assignee?: {
-    name: string
-    avatar?: string
-    initials: string
-    id?: string
-  }
+    name: string;
+    avatar?: string;
+    initials: string;
+    id?: string;
+  };
 }
 
 interface Column {
-  id: string
-  name: string
-  status: Status
-  color: string
+  id: string;
+  name: string;
+  status: Status;
+  color: string;
 }
 
 export default function BoardsPage() {
-  const router = useRouter()
-  const { toast } = useToast()
-  const { theme, setTheme } = useTheme()
+  const router = useRouter();
+  const { toast } = useToast();
+  const { theme, setTheme } = useTheme();
 
   // Sample users data
   const users = [
@@ -63,22 +91,28 @@ export default function BoardsPage() {
     { id: "3", name: "David Chen", initials: "DC" },
     { id: "4", name: "Emily Wilson", initials: "EW" },
     { id: "5", name: "James Taylor", initials: "JT" },
-  ]
+  ];
 
   // Board columns
   const [columns, setColumns] = useState<Column[]>([
     { id: "todo", name: "To Do", status: "todo", color: "bg-blue-500" },
-    { id: "inprogress", name: "In Progress", status: "inprogress", color: "bg-amber-500" },
+    {
+      id: "inprogress",
+      name: "In Progress",
+      status: "inprogress",
+      color: "bg-amber-500",
+    },
     { id: "review", name: "Review", status: "review", color: "bg-purple-500" },
     { id: "done", name: "Done", status: "done", color: "bg-green-500" },
-  ])
+  ]);
 
   // Sample data
   const [issues, setIssues] = useState<Issue[]>([
     {
-      id: "WEB-123",
+      id: "WEB-1234",
       title: "Implement login page design",
-      description: "Create the UI for the new login page based on the design mockups",
+      description:
+        "Create the UI for the new login page based on the design mockups",
       priority: "high",
       status: "todo",
       assignee: {
@@ -178,29 +212,29 @@ export default function BoardsPage() {
         initials: "DC",
       },
     },
-  ])
+  ]);
 
   // State for search
-  const [searchTerm, setSearchTerm] = useState("")
+  const [searchTerm, setSearchTerm] = useState("");
 
   // State for filtering
-  const [priorityFilter, setPriorityFilter] = useState<string>("all")
-  const [assigneeFilter, setAssigneeFilter] = useState<string>("all")
+  const [priorityFilter, setPriorityFilter] = useState<string>("all");
+  const [assigneeFilter, setAssigneeFilter] = useState<string>("all");
 
   // State for editing
-  const [editingIssue, setEditingIssue] = useState<Issue | null>(null)
-  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false)
+  const [editingIssue, setEditingIssue] = useState<Issue | null>(null);
+  const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
 
   // State for assigning
-  const [assigningIssue, setAssigningIssue] = useState<Issue | null>(null)
-  const [isAssignDialogOpen, setIsAssignDialogOpen] = useState(false)
+  const [assigningIssue, setAssigningIssue] = useState<Issue | null>(null);
+  const [isAssignDialogOpen, setIsAssignDialogOpen] = useState(false);
 
   // State for adding column
-  const [isAddColumnDialogOpen, setIsAddColumnDialogOpen] = useState(false)
+  const [isAddColumnDialogOpen, setIsAddColumnDialogOpen] = useState(false);
   const [newColumn, setNewColumn] = useState({
     name: "",
     color: "bg-gray-500",
-  })
+  });
 
   // Filter issues
   const filteredIssues = issues.filter((issue) => {
@@ -210,135 +244,144 @@ export default function BoardsPage() {
       !issue.title.toLowerCase().includes(searchTerm.toLowerCase()) &&
       !issue.id.toLowerCase().includes(searchTerm.toLowerCase())
     ) {
-      return false
+      return false;
     }
 
     // Filter by priority
     if (priorityFilter !== "all" && issue.priority !== priorityFilter) {
-      return false
+      return false;
     }
 
     // Filter by assignee
     if (assigneeFilter !== "all") {
       if (assigneeFilter === "unassigned" && issue.assignee) {
-        return false
-      } else if (assigneeFilter !== "unassigned" && (!issue.assignee || issue.assignee.id !== assigneeFilter)) {
-        return false
+        return false;
+      } else if (
+        assigneeFilter !== "unassigned" &&
+        (!issue.assignee || issue.assignee.id !== assigneeFilter)
+      ) {
+        return false;
       }
     }
 
-    return true
-  })
+    return true;
+  });
 
   // Get issues by status
   const getIssuesByStatus = (status: Status) => {
-    return filteredIssues.filter((issue) => issue.status === status)
-  }
+    return filteredIssues.filter((issue) => issue.status === status);
+  };
 
   // Function to render priority icon
   const renderPriorityIcon = (priority: Priority) => {
     switch (priority) {
       case "highest":
-        return <ArrowUp className="h-4 w-4 text-red-500" />
+        return <ArrowUp className="h-4 w-4 text-red-500" />;
       case "high":
-        return <ArrowUp className="h-4 w-4 text-orange-500" />
+        return <ArrowUp className="h-4 w-4 text-orange-500" />;
       case "medium":
-        return <ArrowDown className="h-4 w-4 text-yellow-500" />
+        return <ArrowDown className="h-4 w-4 text-yellow-500" />;
       case "low":
-        return <ArrowDown className="h-4 w-4 text-blue-500" />
+        return <ArrowDown className="h-4 w-4 text-blue-500" />;
       case "lowest":
-        return <ArrowDown className="h-4 w-4 text-green-500" />
+        return <ArrowDown className="h-4 w-4 text-green-500" />;
     }
-  }
+  };
 
   // Drag and drop functionality
-  const [draggedIssue, setDraggedIssue] = useState<Issue | null>(null)
+  const [draggedIssue, setDraggedIssue] = useState<Issue | null>(null);
 
   const handleDragStart = (issue: Issue) => {
-    setDraggedIssue(issue)
-  }
+    setDraggedIssue(issue);
+  };
 
   const handleDragOver = (e: React.DragEvent) => {
-    e.preventDefault()
-  }
+    e.preventDefault();
+  };
 
   const handleDrop = (e: React.DragEvent, targetStatus: Status) => {
-    e.preventDefault()
+    e.preventDefault();
     if (draggedIssue) {
       // Update the issue status
       const updatedIssues = issues.map((issue) => {
         if (issue.id === draggedIssue.id) {
-          return { ...issue, status: targetStatus }
+          return { ...issue, status: targetStatus };
         }
-        return issue
-      })
-      setIssues(updatedIssues)
-      setDraggedIssue(null)
+        return issue;
+      });
+      setIssues(updatedIssues);
+      setDraggedIssue(null);
 
       toast({
         title: "Issue moved",
-        description: `Issue moved to ${columns.find((col) => col.status === targetStatus)?.name}`,
-      })
+        description: `Issue moved to ${
+          columns.find((col) => col.status === targetStatus)?.name
+        }`,
+      });
     }
-  }
+  };
 
   // Function to add a new issue to a specific column
   const addIssueToColumn = (status: Status) => {
-    const newId = `WEB-${Math.floor(Math.random() * 900) + 100}`
+    const newId = `WEB-${Math.floor(Math.random() * 900) + 100}`;
     const newIssue: Issue = {
       id: newId,
       title: `New Issue ${newId}`,
       description: "Click to edit this issue",
       priority: "medium",
       status: status,
-    }
-    setIssues([...issues, newIssue])
+    };
+    setIssues([...issues, newIssue]);
 
     // Open edit dialog for the new issue
-    setEditingIssue(newIssue)
-    setIsEditDialogOpen(true)
-  }
+    setEditingIssue(newIssue);
+    setIsEditDialogOpen(true);
+  };
 
   // Function to delete an issue
   const deleteIssue = (issueId: string) => {
-    setIssues(issues.filter((issue) => issue.id !== issueId))
+    setIssues(issues.filter((issue) => issue.id !== issueId));
 
     toast({
       title: "Issue deleted",
       description: "The issue has been deleted successfully",
-    })
-  }
+    });
+  };
 
   // Function to edit an issue
   const handleEditIssue = (issue: Issue) => {
-    setEditingIssue({ ...issue })
-    setIsEditDialogOpen(true)
-  }
+    setEditingIssue({ ...issue });
+    setIsEditDialogOpen(true);
+  };
 
   // Save edited issue
   const saveEditedIssue = () => {
     if (editingIssue) {
-      setIssues(issues.map((issue) => (issue.id === editingIssue.id ? editingIssue : issue)))
-      setIsEditDialogOpen(false)
-      setEditingIssue(null)
+      setIssues(
+        issues.map((issue) =>
+          issue.id === editingIssue.id ? editingIssue : issue
+        )
+      );
+      setIsEditDialogOpen(false);
+      setEditingIssue(null);
 
       toast({
         title: "Issue updated",
         description: "The issue has been updated successfully",
-      })
+      });
     }
-  }
+  };
 
   // Function to assign an issue
   const handleAssignIssue = (issue: Issue) => {
-    setAssigningIssue({ ...issue })
-    setIsAssignDialogOpen(true)
-  }
+    setAssigningIssue({ ...issue });
+    setIsAssignDialogOpen(true);
+  };
 
   // Save assigned issue
   const saveAssignedIssue = (userId: string) => {
     if (assigningIssue) {
-      const user = users.find((u) => u.id === userId)
+      const user = users.find((u) => u.id === userId);
 
       setIssues(
         issues.map((issue) =>
@@ -354,46 +397,48 @@ export default function BoardsPage() {
                     }
                   : undefined,
               }
-            : issue,
-        ),
-      )
+            : issue
+        )
+      );
 
-      setIsAssignDialogOpen(false)
-      setAssigningIssue(null)
+      setIsAssignDialogOpen(false);
+      setAssigningIssue(null);
 
       toast({
         title: "Issue assigned",
-        description: user ? `Issue assigned to ${user.name}` : "Issue unassigned",
-      })
+        description: user
+          ? `Issue assigned to ${user.name}`
+          : "Issue unassigned",
+      });
     }
-  }
+  };
 
   // Function to add a new column
   const handleAddColumn = () => {
     if (newColumn.name) {
-      const columnId = newColumn.name.toLowerCase().replace(/\s+/g, "-")
+      const columnId = newColumn.name.toLowerCase().replace(/\s+/g, "-");
       const newColumnObj: Column = {
         id: columnId,
         name: newColumn.name,
         status: columnId,
         color: newColumn.color,
-      }
+      };
 
-      setColumns([...columns, newColumnObj])
-      setNewColumn({ name: "", color: "bg-gray-500" })
-      setIsAddColumnDialogOpen(false)
+      setColumns([...columns, newColumnObj]);
+      setNewColumn({ name: "", color: "bg-gray-500" });
+      setIsAddColumnDialogOpen(false);
 
       toast({
         title: "Column added",
         description: `Column "${newColumn.name}" has been added successfully`,
-      })
+      });
     }
-  }
+  };
 
   // Function to handle create issue button
   const handleCreateIssue = () => {
-    router.push("/create-issue")
-  }
+    router.push("/create-issue");
+  };
 
   return (
     <div className="flex min-h-screen w-full flex-col">
@@ -403,19 +448,31 @@ export default function BoardsPage() {
           <span>ProjectHub</span>
         </Link>
         <nav className="hidden flex-1 items-center gap-6 text-sm md:flex">
-          <Link href="/projects" className="font-medium transition-colors hover:text-primary">
+          <Link
+            href="/projects"
+            className="font-medium transition-colors hover:text-primary"
+          >
             Projects
           </Link>
           <Link href="/boards" className="font-medium text-primary">
             Boards
           </Link>
-          <Link href="/backlog" className="font-medium transition-colors hover:text-primary">
+          <Link
+            href="/backlog"
+            className="font-medium transition-colors hover:text-primary"
+          >
             Backlog
           </Link>
-          <Link href="/reports" className="font-medium transition-colors hover:text-primary">
+          <Link
+            href="/reports"
+            className="font-medium transition-colors hover:text-primary"
+          >
             Reports
           </Link>
-          <Link href="/drawing" className="font-medium transition-colors hover:text-primary">
+          <Link
+            href="/drawing"
+            className="font-medium transition-colors hover:text-primary"
+          >
             Drawing
           </Link>
         </nav>
@@ -426,14 +483,27 @@ export default function BoardsPage() {
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             className="mr-2"
           >
-            {theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            {theme === "dark" ? (
+              <Sun className="h-5 w-5" />
+            ) : (
+              <Moon className="h-5 w-5" />
+            )}
             <span className="sr-only">Toggle theme</span>
           </Button>
-          <Button variant="outline" size="sm" className="hidden md:flex" onClick={() => setIsAddColumnDialogOpen(true)}>
+          <Button
+            variant="outline"
+            size="sm"
+            className="hidden md:flex"
+            onClick={() => setIsAddColumnDialogOpen(true)}
+          >
             <Plus className="mr-2 h-4 w-4" />
             Add Column
           </Button>
-          <Button size="sm" className="hidden md:flex" onClick={handleCreateIssue}>
+          <Button
+            size="sm"
+            className="hidden md:flex"
+            onClick={handleCreateIssue}
+          >
             <Plus className="mr-2 h-4 w-4" />
             Create Issue
           </Button>
@@ -443,7 +513,9 @@ export default function BoardsPage() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold">Website Redesign Board</h1>
-            <p className="text-sm text-muted-foreground">View and manage your project issues</p>
+            <p className="text-sm text-muted-foreground">
+              View and manage your project issues
+            </p>
           </div>
           <div className="flex items-center gap-2">
             <div className="relative">
@@ -468,7 +540,10 @@ export default function BoardsPage() {
         </div>
 
         <div className="flex items-center gap-2 mb-6">
-          <Select defaultValue="all" onValueChange={(value) => setPriorityFilter(value)}>
+          <Select
+            defaultValue="all"
+            onValueChange={(value) => setPriorityFilter(value)}
+          >
             <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="Priority" />
             </SelectTrigger>
@@ -482,7 +557,10 @@ export default function BoardsPage() {
             </SelectContent>
           </Select>
 
-          <Select defaultValue="all" onValueChange={(value) => setAssigneeFilter(value)}>
+          <Select
+            defaultValue="all"
+            onValueChange={(value) => setAssigneeFilter(value)}
+          >
             <SelectTrigger className="w-[150px]">
               <SelectValue placeholder="Assignee" />
             </SelectTrigger>
@@ -500,7 +578,10 @@ export default function BoardsPage() {
 
         {/* Board container with horizontal scroll */}
         <div className="w-full overflow-x-auto" style={{ maxWidth: "100%" }}>
-          <div className="flex pb-4 space-x-4 min-h-[calc(100vh-250px)]" style={{ minWidth: "max-content" }}>
+          <div
+            className="flex pb-4 space-x-4 min-h-[calc(100vh-250px)]"
+            style={{ minWidth: "max-content" }}
+          >
             {columns.map((column) => (
               <div
                 key={column.id}
@@ -510,9 +591,13 @@ export default function BoardsPage() {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <div className={`w-2 h-2 rounded-full ${column.color}`}></div>
+                    <div
+                      className={`w-2 h-2 rounded-full ${column.color}`}
+                    ></div>
                     <h2 className="font-medium">{column.name}</h2>
-                    <Badge variant="outline">{getIssuesByStatus(column.status).length}</Badge>
+                    <Badge variant="outline">
+                      {getIssuesByStatus(column.status).length}
+                    </Badge>
                   </div>
                   <Button
                     variant="ghost"
@@ -534,7 +619,10 @@ export default function BoardsPage() {
                   >
                     <CardHeader className="p-3 pb-0">
                       <div className="flex items-center justify-between">
-                        <Badge variant="outline" className="text-xs font-normal">
+                        <Badge
+                          variant="outline"
+                          className="text-xs font-normal"
+                        >
                           {issue.id}
                         </Badge>
                         <div className="flex items-center">
@@ -549,15 +637,26 @@ export default function BoardsPage() {
                           </Button>
                           <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                              <Button variant="ghost" size="icon" className="h-8 w-8">
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-8 w-8"
+                              >
                                 <MoreHorizontal className="h-4 w-4" />
                                 <span className="sr-only">More</span>
                               </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent align="end">
-                              <DropdownMenuItem onClick={() => handleAssignIssue(issue)}>Assign</DropdownMenuItem>
+                              <DropdownMenuItem
+                                onClick={() => handleAssignIssue(issue)}
+                              >
+                                Assign
+                              </DropdownMenuItem>
                               <DropdownMenuItem>Copy link</DropdownMenuItem>
-                              <DropdownMenuItem className="text-red-500" onClick={() => deleteIssue(issue.id)}>
+                              <DropdownMenuItem
+                                className="text-red-500"
+                                onClick={() => deleteIssue(issue.id)}
+                              >
                                 Delete
                               </DropdownMenuItem>
                             </DropdownMenuContent>
@@ -568,18 +667,26 @@ export default function BoardsPage() {
                     <CardContent className="p-3">
                       <div className="space-y-2">
                         <CardTitle className="text-sm">{issue.title}</CardTitle>
-                        <CardDescription className="text-xs line-clamp-2">{issue.description}</CardDescription>
+                        <CardDescription className="text-xs line-clamp-2">
+                          {issue.description}
+                        </CardDescription>
                         <div className="flex items-center justify-between pt-2">
                           <div className="flex items-center gap-1">
                             {renderPriorityIcon(issue.priority)}
                             <span className="text-xs">
-                              {issue.priority.charAt(0).toUpperCase() + issue.priority.slice(1)}
+                              {issue.priority.charAt(0).toUpperCase() +
+                                issue.priority.slice(1)}
                             </span>
                           </div>
                           {issue.assignee ? (
                             <Avatar className="h-6 w-6">
-                              <AvatarImage src={issue.assignee.avatar} alt={issue.assignee.name} />
-                              <AvatarFallback className="text-[10px]">{issue.assignee.initials}</AvatarFallback>
+                              <AvatarImage
+                                src={issue.assignee.avatar}
+                                alt={issue.assignee.name}
+                              />
+                              <AvatarFallback className="text-[10px]">
+                                {issue.assignee.initials}
+                              </AvatarFallback>
                             </Avatar>
                           ) : (
                             <Button
@@ -624,7 +731,9 @@ export default function BoardsPage() {
         <DialogContent className="sm:max-w-[500px]">
           <DialogHeader>
             <DialogTitle>Edit Issue</DialogTitle>
-            <DialogDescription>Make changes to the issue details.</DialogDescription>
+            <DialogDescription>
+              Make changes to the issue details.
+            </DialogDescription>
           </DialogHeader>
           {editingIssue && (
             <div className="grid gap-4 py-4">
@@ -633,7 +742,9 @@ export default function BoardsPage() {
                 <Input
                   id="edit-title"
                   value={editingIssue.title}
-                  onChange={(e) => setEditingIssue({ ...editingIssue, title: e.target.value })}
+                  onChange={(e) =>
+                    setEditingIssue({ ...editingIssue, title: e.target.value })
+                  }
                 />
               </div>
               <div className="grid gap-2">
@@ -641,7 +752,12 @@ export default function BoardsPage() {
                 <Textarea
                   id="edit-description"
                   value={editingIssue.description}
-                  onChange={(e) => setEditingIssue({ ...editingIssue, description: e.target.value })}
+                  onChange={(e) =>
+                    setEditingIssue({
+                      ...editingIssue,
+                      description: e.target.value,
+                    })
+                  }
                   rows={3}
                 />
               </div>
@@ -650,7 +766,9 @@ export default function BoardsPage() {
                   <Label htmlFor="edit-priority">Priority</Label>
                   <Select
                     value={editingIssue.priority}
-                    onValueChange={(value: Priority) => setEditingIssue({ ...editingIssue, priority: value })}
+                    onValueChange={(value: Priority) =>
+                      setEditingIssue({ ...editingIssue, priority: value })
+                    }
                   >
                     <SelectTrigger id="edit-priority">
                       <SelectValue placeholder="Select priority" />
@@ -668,7 +786,9 @@ export default function BoardsPage() {
                   <Label htmlFor="edit-status">Status</Label>
                   <Select
                     value={editingIssue.status}
-                    onValueChange={(value) => setEditingIssue({ ...editingIssue, status: value })}
+                    onValueChange={(value) =>
+                      setEditingIssue({ ...editingIssue, status: value })
+                    }
                   >
                     <SelectTrigger id="edit-status">
                       <SelectValue placeholder="Select status" />
@@ -686,7 +806,10 @@ export default function BoardsPage() {
             </div>
           )}
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsEditDialogOpen(false)}>
+            <Button
+              variant="outline"
+              onClick={() => setIsEditDialogOpen(false)}
+            >
               Cancel
             </Button>
             <Button onClick={saveEditedIssue}>Save Changes</Button>
@@ -699,7 +822,9 @@ export default function BoardsPage() {
         <DialogContent className="sm:max-w-[400px]">
           <DialogHeader>
             <DialogTitle>Assign Issue</DialogTitle>
-            <DialogDescription>Select a team member to assign this issue to.</DialogDescription>
+            <DialogDescription>
+              Select a team member to assign this issue to.
+            </DialogDescription>
           </DialogHeader>
           <div className="py-4">
             <div className="space-y-2">
@@ -716,7 +841,10 @@ export default function BoardsPage() {
                     <span>{user.name}</span>
                   </div>
                   {assigningIssue?.assignee?.name === user.name && (
-                    <Badge variant="outline" className="bg-green-50 text-green-700 border-green-200">
+                    <Badge
+                      variant="outline"
+                      className="bg-green-50 text-green-700 border-green-200"
+                    >
                       Assigned
                     </Badge>
                   )}
@@ -736,11 +864,16 @@ export default function BoardsPage() {
       </Dialog>
 
       {/* Add Column Dialog */}
-      <Dialog open={isAddColumnDialogOpen} onOpenChange={setIsAddColumnDialogOpen}>
+      <Dialog
+        open={isAddColumnDialogOpen}
+        onOpenChange={setIsAddColumnDialogOpen}
+      >
         <DialogContent className="sm:max-w-[400px]">
           <DialogHeader>
             <DialogTitle>Add Column</DialogTitle>
-            <DialogDescription>Create a new column for your board.</DialogDescription>
+            <DialogDescription>
+              Create a new column for your board.
+            </DialogDescription>
           </DialogHeader>
           <div className="py-4">
             <div className="space-y-4">
@@ -749,13 +882,20 @@ export default function BoardsPage() {
                 <Input
                   id="column-name"
                   value={newColumn.name}
-                  onChange={(e) => setNewColumn({ ...newColumn, name: e.target.value })}
+                  onChange={(e) =>
+                    setNewColumn({ ...newColumn, name: e.target.value })
+                  }
                   placeholder="e.g. Testing"
                 />
               </div>
               <div className="grid gap-2">
                 <Label htmlFor="column-color">Column Color</Label>
-                <Select value={newColumn.color} onValueChange={(value) => setNewColumn({ ...newColumn, color: value })}>
+                <Select
+                  value={newColumn.color}
+                  onValueChange={(value) =>
+                    setNewColumn({ ...newColumn, color: value })
+                  }
+                >
                   <SelectTrigger id="column-color">
                     <SelectValue placeholder="Select color" />
                   </SelectTrigger>
@@ -774,7 +914,10 @@ export default function BoardsPage() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setIsAddColumnDialogOpen(false)}>
+            <Button
+              variant="outline"
+              onClick={() => setIsAddColumnDialogOpen(false)}
+            >
               Cancel
             </Button>
             <Button onClick={handleAddColumn}>Add Column</Button>
@@ -782,6 +925,5 @@ export default function BoardsPage() {
         </DialogContent>
       </Dialog>
     </div>
-  )
+  );
 }
-
